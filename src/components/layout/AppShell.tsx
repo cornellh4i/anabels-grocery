@@ -61,11 +61,11 @@ export default function AppShell({ role, children }: AppShellProps) {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
       <aside className={`flex shrink-0 flex-col justify-between gap-8 border-b border-[#dcdee7] bg-white px-5 py-6 shadow-[1px_0px_4px_0px_rgba(0,0,0,0.1)] md:sticky md:top-0 md:h-dvh md:overflow-y-auto md:border-r md:border-b-0 ${collapsed ? "md:w-[64px] md:px-4" : "md:w-[240px]"}`}>
         <div className="flex flex-col gap-6">
-          <div className="flex items-start justify-between gap-3">
+          <header className="flex items-start justify-between gap-3">
             {!collapsed && (
               <Link href={home} className={`shrink-0 ${focus}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/navigation/logo.png" alt="Anabel's Grocery" width={120} height={56} className="h-14 w-[120px] object-cover" />
+                <img src="/navigation/logo.png" alt="Anabel's Grocery" width={120} height={56} className="h-14 w-[120px] object-contain" />
               </Link>
             )}
             <button type="button" aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
@@ -73,7 +73,7 @@ export default function AppShell({ role, children }: AppShellProps) {
               className={`flex size-6 shrink-0 cursor-pointer items-center justify-center rounded hover:bg-surface ${focus} ${collapsed ? "rotate-180" : ""}`}>
               <NavIcon name="collapse" />
             </button>
-          </div>
+          </header>
           <nav id="app-navigation" aria-label={`${role === "admin" ? "Admin" : "Volunteer"} navigation`} hidden={collapsed}>
             <ul className="space-y-8">
               {role === "admin" ? (
