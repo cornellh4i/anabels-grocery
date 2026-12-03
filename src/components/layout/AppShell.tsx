@@ -77,6 +77,7 @@ export default function AppShell({ role, children }: AppShellProps) {
           <nav id="app-navigation" aria-label={`${role === "admin" ? "Admin" : "Volunteer"} navigation`} hidden={collapsed}>
             <ul className="space-y-8">
               {role === "admin" ? (
+              <>
                 <li>
                   <button type="button" aria-expanded={calendarOpen} aria-controls="calendar-navigation" onClick={() => setCalendarOpen(!calendarOpen)}
                     className={`flex w-full cursor-pointer items-center justify-between rounded text-sm text-black/80 ${focus}`}>
@@ -98,6 +99,18 @@ export default function AppShell({ role, children }: AppShellProps) {
                     ))}
                   </ul>
                 </li>
+                {/* Temporary: keeps the existing admin pages reachable until they get a place in the Figma nav. */}
+                <li>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-label">Admin tools</p>
+                  <ul className="mt-5 space-y-6">
+                    <li>{navLink("/admin/time-blocks", "Time Blocks", "schedule")}</li>
+                    <li>{navLink("/admin/users", "Users", "users")}</li>
+                    <li>{navLink("/admin/swap-requests", "Swap Requests", "shifts")}</li>
+                    <li>{navLink("/admin/swap-fulfillments", "Swap Fulfillments", "shifts")}</li>
+                    <li>{navLink("/admin/attendance", "Attendance", "availability")}</li>
+                  </ul>
+                </li>
+              </>
               ) : (
                 <>
                   <li>{navLink(home, "Calendar", "calendar")}</li>
