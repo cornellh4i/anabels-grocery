@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { CoverageRequestCard, ShiftCard } from "@/components/scheduling";
 import { Button, Card, Checkbox, Input, Select, StatusPill, useToast } from "@/components/ui";
 
 const days = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"];
+const assignees = ["Avery", "Jane", "Selena", "Mia", "Alex"].map(name => ({ id: name, name }));
 
 export default function UIPreview() {
   const [email, setEmail] = useState("");
@@ -21,6 +23,21 @@ export default function UIPreview() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 text-black">
       <h1 className="text-2xl font-semibold">UI preview</h1>
+
+      <section id="scheduling-cards" className="space-y-3">
+        <h2 className="font-semibold">Scheduling cards</h2>
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          <ShiftCard committee="Open hours" time="12 p.m. – 1 p.m." filled={3} capacity={3} variant="open-hours" />
+          <ShiftCard committee="Stocking" time="10 a.m. – 11 a.m." filled={5} capacity={5}
+            assignees={assignees}
+            onClick={() => toast({ type: "info", message: "Stocking details selected." })}
+            action={<Button size="sm" onClick={() => toast({ type: "info", message: "Drop shift selected." })}>Drop shift</Button>} />
+          <ShiftCard committee="Closing" time="6 p.m. – 7 p.m." filled={0} capacity={3} assignees={[]} />
+          <CoverageRequestCard shiftLabel="Thursday, 4 p.m. – 5 p.m." filled={1} capacity={3}
+            reason="I have an exam. Can someone cover my shift?"
+            action={<Button size="sm" onClick={() => toast({ type: "info", message: "Cover shift selected." })}>Cover shift</Button>} />
+        </div>
+      </section>
 
       <section className="space-y-3">
         <h2 className="font-semibold">Buttons</h2>
