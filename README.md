@@ -1,6 +1,6 @@
 # Anabel's Grocery
 <div align="center">
-<img width="274" height="128" alt="image" src="https://github.com/user-attachments/assets/41d0f92c-daee-4782-89e2-e606466a1392" />
+<img width="274" height="128" alt="Anabel's Grocery" src="public/navigation/logo.png" />
 </div>
 
 Anabel's Grocery is a nonprofit grocery store that provides fresh produce to Cornell students and promotes education on food, justice, and sustainability.
